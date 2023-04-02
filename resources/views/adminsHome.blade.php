@@ -8,7 +8,7 @@
                 <div class="card-header">Admins</div>
 
                 <div class="card-body">
-                    Welcome to YHONG's Web Application.
+                    Welcome to OCAS.
                 </div>
             </div>
             @can('isUser')
