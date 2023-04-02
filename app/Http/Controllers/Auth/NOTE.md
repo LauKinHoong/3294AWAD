@@ -1,1 +1,2 @@
 Hold LoginController
+Hold RegisterController
