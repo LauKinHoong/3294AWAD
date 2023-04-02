@@ -1,56 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\HomeController;
-use GuzzleHttp\Middleware;
-use Illuminate\Support\Facades\Auth;
-// use Auth;
+use App\Http\Controllers\UserController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+// handle request to view user profile
+Route::get('/user/account/{id}', [UserController::class, 'display'])->name('view_profile');;
 
-Route::view('/', 'welcome');
+// handle request to edit user profile
+Route::get('user/account/edit/{id}', [UserController::class, 'edit'])->name('edit_profile');
 
-Auth::routes();
-
-Route::get('/login/admin', [LoginController::class, 'showAdminLoginForm']);
-
-Route::get('/login/author', [LoginController::class, 'showAuthorLoginForm']);
-
-Route::get('/register/admin', [RegisterController::class, 'showAdminRegisterForm']);
-
-Route::get('/register/author', [RegisterController::class, 'showAuthorRegisterForm']);
-
-Route::post('/login/admin', [LoginController::class, 'adminLogin']);
-
-Route::post('/login/author', [LoginController::class, 'authorLogin']);
-
-Route::post('/register/admin', [RegisterController::class, 'createAdmin']);
-
-Route::post('/register/author', [RegisterController::class, 'createAuthor']);
-
-Route::group(['middleware' => 'auth:author'], function () {
-    Route::view('/author', 'author');
-});
-
-// Route::view('/author', 'author');
-
-Route::group(['middleware' => 'auth:admin'], function () {
-    Route::view('/admin', 'admin');
-});
-
-Route::get('logout', [LoginController::class, 'logout']);
-
-Route::get('/home', [HomeController::class, 'index'])->name('home');
-
-// Route::post('login', [LoginController::class, 'login']);
+// handle request to submit updated user profile information
+Route::put('user/account/update/{id}', [UserController::class, 'update'])->name('update_profile');
