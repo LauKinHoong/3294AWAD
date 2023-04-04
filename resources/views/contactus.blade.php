@@ -1,6 +1,6 @@
 <x-header />
     <head>
-        <title>About Us</title>
+        <title>Contact Us</title>
         <style>
             body {
                 font-family: Arial, sans-serif;
@@ -40,15 +40,12 @@
     </head>
     <body>
         <div>
-            <h1>About Us</h1>
-            <p>At Computer Accessory Shop, our mission is to provide high-quality computer accessories at affordable prices to customers all over the world. We believe that everyone should have access to the latest technology without breaking the bank, and we strive to make that a reality for our customers.</p>
-            <h2>Meet the Team</h2>
-            <ul>
-                <li>John Doe - CEO</li>
-                <li>Jane Smith - CTO</li>
-                <li>Mike Johnson - Lead Developer</li>
-                <li>Sara Lee - Marketing Manager</li>
-            </ul>
+            <h1>Contact Us</h1>
+            <h2>Contact Information</h2>
+			<p>Feel free to contact us with any questions or concerns.</p>
+			<p>Phone: 555-555-5555</p>
+			<p>Email: info@ecommerceshop.com</p>
+			<p>Address: 123 Main St, Anytown, USA 12345</p>
         </div>
     </body>
 </html>
