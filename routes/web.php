@@ -54,3 +54,11 @@ Route::get('logout', [LoginController::class, 'logout']);
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 // Route::post('login', [LoginController::class, 'login']);
+
+// Route paths for Home items display and CRUD function
+Route::view('/computer','computer');
+Route::get('/computer', [UserController::class,'homedata']);
+Route::get('/items', function () {
+    return view('itemsinput');
+});
+Route::post('/items',[UserController::class,'create']);
