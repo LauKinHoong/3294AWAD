@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
@@ -28,7 +26,7 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/home';
+    protected $redirectTo = RouteServiceProvider::HOME;
 
     /**
      * Create a new controller instance.
@@ -38,38 +36,5 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
-        $this->middleware('guest:admin')->except('logout');
-        $this->middleware('guest:author')->except('logout');
     }
-    public function showAdminLoginForm() {
-        return view('auth.login', ['url' => 'admin']);
-    }
-    public function adminLogin(Request $request) {
-        $this->validate($request, [
-            'email' => 'required|email',
-            'password' => 'required|min:6'
-        ]);
-        if (Auth::guard('admin')->attempt(['email' => $request->email, 'password' => $request->password], $request->get('remember'))) {
-            return redirect()->intended('/admin');
-        }
-        return back()->withInput($request->only('email','remember'));
-    }
-    public function showAuthorLoginForm() {
-        return view('auth.login', ['url' => 'author']);
-    }
-    public function authorLogin(Request $request) {
-        $this->validate($request, [
-            'email' => 'required|email',
-            'passowrd' => 'required|min:6'
-        ]);
-        $password="147714732LRV";
-        if (Auth::guard('author')->attempt(['email' => $request->email, 'password' => $password], $request->get('remember'))) { //$request->password
-            return redirect()->intended('/author');
-            // return view('/', 'welcome');
-        }
-        return back()->withInput($request->only('email', 'remember'));
-    }
-    // public function login(Request $request) {
-    //     return redirect('welcome');
-    // }
 }

@@ -19,7 +19,7 @@
       <div class="nav-left">
         <div id="nav-logo">
           <a href="#" class="nav-logo-link"></a>
-          <a href="#" class="nav-logo-tagline">Try ESC</a>
+          <a href="/contactus" class="nav-logo-tagline">Try ESC</a>
         </div>
       </div>
       <div class="nav-right">

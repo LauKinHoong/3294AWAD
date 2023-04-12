@@ -11,14 +11,14 @@ class Header extends Component
      *
      * @return void
      */
-
+    /*
     //declare user_id
     public $username;
     public function __construct($data)
     {
         //
         $this->username=$data;
-    }
+    }*/
 
     /**
      * Get the view / contents that represent the component.

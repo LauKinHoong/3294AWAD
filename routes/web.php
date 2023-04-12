@@ -4,10 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\UserController;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Auth;
-// use Auth;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -17,6 +16,20 @@ use Illuminate\Support\Facades\Auth;
 | routes are loaded by the RouteServiceProvider within a group which
 | contains the "web" middleware group. Now create something great!
 |
+*/
+
+Route::get('/', function () {
+    return view('welcome');
+});
+/*
+// handle request to view user profile
+Route::get('/user/account/{id}', [UserController::class, 'display'])->name('view_profile');;
+
+// handle request to edit user profile
+Route::get('user/account/edit/{id}', [UserController::class, 'edit'])->name('edit_profile');
+
+// handle request to submit updated user profile information
+Route::put('user/account/update/{id}', [UserController::class, 'update'])->name('update_profile');
 */
 
 Route::view('/', 'welcome');
@@ -54,11 +67,31 @@ Route::get('logout', [LoginController::class, 'logout']);
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 // Route::post('login', [LoginController::class, 'login']);
+Auth::routes();
 
-// Route paths for Home items display and CRUD function
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+// Route for computer items pages
 Route::view('/computer','computer');
 Route::get('/computer', [UserController::class,'homedata']);
 Route::get('/items', function () {
     return view('itemsinput');
 });
 Route::post('/items',[UserController::class,'create']);
+
+// !!! User account !!!
+//Route::view('/account','view_profile');
+// handle request to view user profile
+Route::get('/user/account/{id}', [UserController::class, 'display'])->name('view_profile');;
+
+// handle request to edit user profile
+Route::get('user/account/edit/{id}', [UserController::class, 'edit'])->name('edit_profile');
+
+// handle request to submit updated user profile information
+Route::put('user/account/update/{id}', [UserController::class, 'update'])->name('update_profile');
+
+// !!! Purchase History !!!
+//Route::view('/history','history');
+
+// !!! Webpage directory !!!
+Route::view('contactus','contactus');
