@@ -19,7 +19,7 @@
       <div class="nav-left">
         <div id="nav-logo">
           <a href="#" class="nav-logo-link"></a>
-          <a href="/contactus" class="nav-logo-tagline">Try ESC</a>
+          <a href="/contactus" class="nav-logo-tagline">Contact Us</a>
         </div>
       </div>
       <div class="nav-right">
@@ -57,8 +57,8 @@
     <nav id="nav-main">
       <div class="nav-left">
         <div class="nav-shop">
-          <a class="nav-a" href="#">
-            Usable Navigate Link 
+          <a class="nav-a" href="/items">
+            Admin Add New Item 
             <i class="fa fa-caret-down" aria-hidden="true"></i>
           </a>
         </div>
@@ -92,6 +92,9 @@
                 <th>Description</th>
                 <th>Price</th>
                 <th>Image</th>
+                <th></th>
+                <th></th>
+                
             </tr>
         </thead>
         <tbody>
@@ -107,6 +110,8 @@
                             No image available
                         @endif
                     </td>
+                    <td><a href={{"updateitem/".$item['id']}}>Update</a></td>   
+                    <td><a href={{"deleteitem/".$item['id']}}>Delete</a></td>
                 </tr>
             @endforeach
         </tbody>

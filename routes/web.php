@@ -69,7 +69,7 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 // Route::post('login', [LoginController::class, 'login']);
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+//Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 // Route for computer items pages
 Route::view('/computer','computer');
@@ -78,6 +78,11 @@ Route::get('/items', function () {
     return view('itemsinput');
 });
 Route::post('/items',[UserController::class,'create']);
+//Route::get('/items/edit',[PostController::class,'edit'])->middleware('can:isAdmin')->name('items.edit');
+//Route::delete('/items/{item}',[PostController::class,'delete'])->name('items.delete');
+Route::get('deleteitem/{id}', [PostController::class,'deleteitem']);
+Route::get('updateitem/{id}', [PostController::class,'showform']);
+Route::post('updateitem/{id}', [PostController::class,'updateitem']);
 
 // !!! User account !!!
 //Route::view('/account','view_profile');
