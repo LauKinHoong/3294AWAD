@@ -2,11 +2,11 @@
  Advanced Web Application Development
 
 !!! STEP ON CLONE !!!
-(open cmd and locate to your directory)
-1. composer create-project --prefer-dist laravel/laravel Assignment "8.*"
+
+1. (open cmd and locate to your directory) composer create-project --prefer-dist laravel/laravel Assignment "8.*"
 2. Copy every files and merge into Assignment following it directory. 
-(open cmd under the Assignment directory)
-3. composer require laravel/ui:^3.4
+
+3. (open cmd under the Assignment directory) composer require laravel/ui:^3.4
 4. php artisan ui vue --auth
 5. npm install
 6. npm run dev (if there is update/addon install, repeat this step)
