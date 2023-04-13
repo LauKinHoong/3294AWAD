@@ -3,6 +3,7 @@
 namespace App\View\Components;
 
 use Illuminate\View\Component;
+use App\Models\User;
 
 class Header extends Component
 {
@@ -11,14 +12,14 @@ class Header extends Component
      *
      * @return void
      */
-    /*
+    
     //declare user_id
-    public $username;
-    public function __construct($data)
+
+    public function __construct()
     {
         //
-        $this->username=$data;
-    }*/
+
+    }
 
     /**
      * Get the view / contents that represent the component.
