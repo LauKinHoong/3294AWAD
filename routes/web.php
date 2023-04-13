@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\PostController;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Auth;
 /*
@@ -65,9 +66,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
 Route::get('logout', [LoginController::class, 'logout']);
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
-Route::get('/home/{id}', function() {
-    return view('home');
-});
 
 // Route::post('login', [LoginController::class, 'login']);
 Auth::routes();
@@ -103,3 +101,6 @@ Route::put('user/account/update/{id}', [UserController::class, 'update'])->name(
 
 // !!! Webpage directory !!!
 Route::view('contactus','contactus');
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
