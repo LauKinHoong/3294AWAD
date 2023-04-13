@@ -25,10 +25,8 @@ Route::get('/', function () {
 /*
 // handle request to view user profile
 Route::get('/user/account/{id}', [UserController::class, 'display'])->name('view_profile');;
-
 // handle request to edit user profile
 Route::get('user/account/edit/{id}', [UserController::class, 'edit'])->name('edit_profile');
-
 // handle request to submit updated user profile information
 Route::put('user/account/update/{id}', [UserController::class, 'update'])->name('update_profile');
 */
@@ -66,6 +64,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
 Route::get('logout', [LoginController::class, 'logout']);
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/home/{id}', function() {
+    return view('home');
+});
 
 // Route::post('login', [LoginController::class, 'login']);
 Auth::routes();
