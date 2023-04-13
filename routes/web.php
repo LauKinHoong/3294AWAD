@@ -64,9 +64,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
 Route::get('logout', [LoginController::class, 'logout']);
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
-Route::get('/home/{id}', function() {
-    return view('home');
-});
+//Route::get('/home/{id}', function() {
+//    return view('home');
+//});
 
 // Route::post('login', [LoginController::class, 'login']);
 Auth::routes();
