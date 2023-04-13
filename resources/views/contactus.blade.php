@@ -1,4 +1,6 @@
-<x-header />
+@extends('layouts.app')
+
+@section('content')
     <head>
         <title>Contact Us</title>
         <style>
@@ -49,3 +51,4 @@
         </div>
     </body>
 </html>
+@endsection

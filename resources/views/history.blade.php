@@ -29,7 +29,7 @@
 
     @foreach($histories as $history) <!--Loop for history list -->
     
-    <table style="width:90%"> <!--Table for each history listed-->
+    <table style="width:100%"> <!--Table for each history listed-->
 
 		<tr style="vertical-align: top; ">
 			<td rowspan="2" style="width:10%;"><img 
