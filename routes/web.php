@@ -6,7 +6,6 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ItemController;
-use App\Http\Controllers\CartController;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Auth;
 /*
@@ -26,10 +25,8 @@ Route::get('/', function () {
 /*
 // handle request to view user profile
 Route::get('/user/account/{id}', [UserController::class, 'display'])->name('view_profile');;
-
 // handle request to edit user profile
 Route::get('user/account/edit/{id}', [UserController::class, 'edit'])->name('edit_profile');
-
 // handle request to submit updated user profile information
 Route::put('user/account/update/{id}', [UserController::class, 'update'])->name('update_profile');
 */

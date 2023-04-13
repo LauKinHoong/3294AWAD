@@ -1,3 +1,5 @@
+***run npm install should before copying the files cloned from repo, otherwise the files will be overwritten*** --JiXiang
+
 # 3294AWAD
  Advanced Web Application Development
 

@@ -2,7 +2,6 @@
 
 <!-- inherit layouts/app.blade.php to use structure and share elements -->
 @extends('layouts.app')
-
 @section('style')
   <style>
     label.label_view {
@@ -22,7 +21,7 @@
     }
   </style>
 @endsection
-
+@section('content')
 <!-- container with a centered row, use all 12 column in Bootstrap grid, set padding -->
 <div class ="container" style="width: 70% !important; background-color: #ffffff; border: 0.5px solid #d3d3d3; border-radius: 5px; margin-top: 10px;">
   <div class="row justify-content-center border border-1 rounded">
@@ -96,4 +95,4 @@
   </div>
 </div>
 
-
+@endsection

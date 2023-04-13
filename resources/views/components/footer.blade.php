@@ -6,6 +6,9 @@
   display: grid;
   grid-template-columns: auto auto auto auto;
   background-color: #f1f1f1;
+  bottom: 0;
+  width: 100%;
+  height: 300px;
 }
 
 .item1 {
@@ -33,11 +36,11 @@
 
 <div class="grid-container">
   <div class="item1">
-    <a href="#">About us</a><br><br>
-    <a>FAQ</a><br><br>
-    <a>Help Center</a><br><br>
-    <a>Contact us</a><br><br>
-    <a>Follow us</a>
+    <a href="{{url('/aboutus')}}">About us</a><br><br>
+    <a href="{{url('/faq')}}">FAQ</a><br><br>
+    <a href="{{url('/help')}}">Help Center</a><br><br>
+    <a href="{{url('/contactus')}}">Contact us</a><br><br>
+    <a href="{{url('/followus')}}">Follow us</a>
 
     <!--path replace #...-->
   </div>

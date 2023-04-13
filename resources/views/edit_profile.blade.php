@@ -2,6 +2,7 @@
 
 @extends('layouts.app')
 
+@section('content')
 <div class="container">
     <form method="POST" action="{{route('update_profile', ['id' => $user->id])}}">
        
@@ -61,4 +62,4 @@
         margin-top: 10px;
     }  
 </style>
-  
+@endsection

@@ -1,10 +1,10 @@
 <head>
-  <!--Styling are simple, I'm bad at styling(sad) and need to complie first-->
- <!--Insert this in view blade:  x-header data="session('username')" -->
+
 <style>
 .header {
   overflow: hidden;
   background-color: #f1f1f1;
+  
 }
 
 .header a {
@@ -49,26 +49,29 @@
 <body>
 
 <div class="header">
-    <a href="" class="logo"><img src="http://t3.gstatic.com/licensed-image?q=tbn:ANd9GcSha4w-Og_Rf-kuhnOTcO1gzq_C08a2HbYgeOygjXYowDAy7LIB3A49SBLAKZF3VfTq"
+    <a href="{{route('home')}}" class="logo"><img src="http://t3.gstatic.com/licensed-image?q=tbn:ANd9GcSha4w-Og_Rf-kuhnOTcO1gzq_C08a2HbYgeOygjXYowDAy7LIB3A49SBLAKZF3VfTq"
     width="100px" height="100px"/></a> <!-- temporary logo src -->
-    <a href="#home" class="button">Home</a>
-    <a href="#shop" class="button">Shop</a>
-    <a href="#about" class="button">Cart</a>
-
+    <a href="{{route('home')}}" class="button">OCAS</a>
+    <a href="{{url('/computer')}}" class="button">Shop</a>
+    <a href="{{url('/cart')}}" class="button">Cart</a>
+    
     <!--If statement, diffrent display for guest and user-->
-    @if (session()->has('user_id')) <!--If session is existed-->
+    @if (session()->has('username'))
     <div class="right">
-	<a href="#profile" >Welcome, {{$username}}</a> <!--Show username-->
-    <a href="#logout">Logout</a>  
+      @can('isUser')
+      <a href="{{route('view_profile', ['id' => session('user_id')]) }}" >Welcome, {{session('username')}}</a> <!--Show username-->
+      @else
+      <a href="{{route('view_profile', ['id' => session('user_id')]) }}" >Admin profile</a>
+      @endcan
+      <a href="{{route('logout')}}">Logout</a>  
     </div>
     @else
     <div class="right">
-	<a href="#login" >Login</a>
-    <a href="#register">Register</a>  
+	<a href="{{url('/login')}}" >Login</a>
+    <a href="{{url('/register')}}">Register</a>  
     </div>
     @endif
 </div>
-<!-- the link are set as #... temporary before compile-->
 
 </body>
 
