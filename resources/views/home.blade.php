@@ -8,7 +8,7 @@
                 <div class="card-header">Users</div>
 
                 <div class="card-body">
-                    Welcome to OCAS.
+                    Welcome to YHONG's Web Application.
                 </div>
             </div>
             @can('isUser')
@@ -33,10 +33,15 @@
                 <div class="card-header">Superadmin's functions</div>
 
                 <div class="card-body">
-                    Only superadmin can see this
                 </div>
             </div>
             @endcan
+            <div class="card">
+            <div class="card">
+                <div class="card-body">
+                    <a href="/computer">Visit</a>
+                </div>
+            </div>
         </div>
     </div>
 </div>
