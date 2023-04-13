@@ -17,12 +17,14 @@ class CreateItemsTable extends Migration
         Schema::create('items', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('category');
+            //$table->string('category');
+            $table->enum('category', ['keyboards-mice', 'storage-devices', 'audio-video-acc','cables','laptop-acc']);
             $table->text('description');
             $table->decimal('price', 10, 2);
             $table->string('image')->nullable();
             $table->timestamps();
         });
+       
     }
 
     /**

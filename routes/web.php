@@ -5,7 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\PostController;
+use App\Http\Controllers\ItemController;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Auth;
 /*
@@ -32,6 +32,7 @@ Route::put('user/account/update/{id}', [UserController::class, 'update'])->name(
 */
 
 Route::view('/', 'welcome');
+//Route::get('/', [UserController::class,'welcome']);
 
 Auth::routes();
 
@@ -64,9 +65,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
 Route::get('logout', [LoginController::class, 'logout']);
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
-Route::get('/home/{id}', function() {
-    return view('home');
-});
 
 // Route::post('login', [LoginController::class, 'login']);
 Auth::routes();
@@ -75,16 +73,17 @@ Auth::routes();
 
 // Route for computer items pages
 Route::view('/computer','computer');
-Route::get('/computer', [UserController::class,'homedata']);
+Route::get('/computer', [ItemController::class,'homedata']);
 Route::get('/items', function () {
     return view('itemsinput');
 });
-Route::post('/items',[UserController::class,'create']);
+Route::post('/items',[ItemController::class,'create']);
 //Route::get('/items/edit',[PostController::class,'edit'])->middleware('can:isAdmin')->name('items.edit');
 //Route::delete('/items/{item}',[PostController::class,'delete'])->name('items.delete');
-Route::get('deleteitem/{id}', [PostController::class,'deleteitem']);
-Route::get('updateitem/{id}', [PostController::class,'showform']);
-Route::post('updateitem/{id}', [PostController::class,'updateitem']);
+Route::get('deleteitem/{id}', [ItemController::class,'deleteitem']);
+Route::get('updateitem/{id}', [ItemController::class,'showform']);
+Route::post('updateitem/{id}', [ItemController::class,'updateitem']);
+
 
 // !!! User account !!!
 //Route::view('/account','view_profile');

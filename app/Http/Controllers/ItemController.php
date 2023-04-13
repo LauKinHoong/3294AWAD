@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Gate; //to enable gater function
 use Illuminate\Http\Request;
 use App\Models\Item; // use for laptop_acc item
 
-class PostController extends Controller
+class ItemController extends Controller
 {
     //function for editing an item
     public function edit(Item $item)
@@ -69,6 +69,57 @@ class PostController extends Controller
         return redirect("computer");
     }
 
+    public function addcart(request $item)
+    {
+        $data=Item::find($item->id);
+        
+    }
+
+    public function create(request $idata)
+    {
+        $validated = $idata->validate([
+            'name' => 'required|max:255',
+            'category' => 'required',
+            //'category2' => 'required',
+            'description' => 'required',
+            'price' => 'required|numeric',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+
+        ]);
+
+       // Create a new item record in the database
+        $item = new Item();
+        $item->name = $validated['name'];
+        $item->category = $validated['category'];
+        //$item->category2 = $validated['category2'];
+        $item->description = $validated['description'];
+        $item->price = $validated['price'];
+        
+        // Handle the image upload if provided
+       /* if ($data->hasFile('image')) {
+            $imagePath = $data->file('image')->store('public/images');
+            $item->image = $imagePath;
+        }*/
+        if ($idata->hasFile('image')) {
+            $image = $idata->file('image');
+            $filename = time() . '.' . $image->getClientOriginalExtension();
+            $image->storeAs('public/images', $filename);
+            $item->image = 'images/' . $filename;
+        }
+
+        $item->save();
+        Session()->flash('message','New Item had successfully added !');
+        
+           
+
+        return redirect('computer');
+    }
+
+    public function homedata()
+    {
+        $item = Item::all();
+        return view('computer', ['items'=>$item]);
+    }
     /*
     public function homedata()
     {
