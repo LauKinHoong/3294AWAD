@@ -69,10 +69,46 @@ class ItemController extends Controller
         return redirect("computer");
     }
 
-    public function addcart(request $item)
+    public function cart()
     {
-        $data=Item::find($item->id);
-        
+        return view('cart');
+    }
+
+    public function addcart($id)
+    {
+        $data=Item::find($id);
+        if(!$data) {
+            abort(404);
+        }
+        $cart = session()->get('cart');
+        // if cart is empty then this the first product
+        if(!$cart) {
+            $cart = [
+                    $id => [
+                        "name" => $data->name,
+                        "quantity" => 1,
+                        "price" => $data->price,
+                        "image" => $data->image
+                    ]
+            ];
+            session()->put('cart', $cart);
+            return redirect()->back()->with('success', 'Product added to cart successfully!');
+        }
+        // if cart not empty then check if this product exist then increment quantity
+        if(isset($cart[$id])) {
+            $cart[$id]['quantity']++;
+            session()->put('cart', $cart);
+            return redirect()->back()->with('success', 'Product added to cart successfully!');
+        }
+        // if item not exist in cart then add to cart with quantity = 1
+        $cart[$id] = [
+            "name" => $data->name,
+            "quantity" => 1,
+            "price" => $data->price,
+            "image" => $image->image
+        ];
+        session()->put('cart', $cart);
+        return redirect()->back()->with('success', 'Product added to cart successfully!');
     }
 
     public function create(request $idata)
