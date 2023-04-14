@@ -63,28 +63,9 @@
 @include('history',['user_id'=>$user->id])
         <div class="table-responsive">
           <table class="table">
-            <thead>
-              <tr>
-                <th class="col-md-2 thead_view">Item ID #</th>
-                <th class="col-md-2 thead_view">Name</th>
-                <th class="col-md-2 thead_view">Quantity</th>
-                <th class="col-md-2 thead_view">Date</th>
-                <th class="col-md-2 thead_view">Total (RM)</th>
-              </tr>
-            </thead>
+            
             <tbody>
-              {{-- assume $DB_array is a colletion of Purchase Item
-              use foreach to loop through the array  --}}
-
-              {{-- @foreach ($DB_array as $key)
-                  <tr>
-                      <td class="col-md-2">{{ $key["item_id"] }}</td>
-                      <td class="col-md-2">{{ $key["item_name"] }}</td>
-                      <td class="col-md-2">{{ $key["quantity"] }}</td>
-                      <td class="col-md-2">{{ $key["date"]}}</td>
-                      <td class="col-md-2">{{ $key["total"]}}</td> //total = price x quantity
-                  </tr>
-              @endforeach --}}
+             
             </tbody>
           </table>
         </div>

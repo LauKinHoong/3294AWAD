@@ -1,6 +1,3 @@
-@extends('layouts.app')
-
-@section('content')
 <!DOCTYPE html>
 <html lang="en">
 @extends('layouts.app')
@@ -15,10 +12,26 @@
     </head>
     
     <body>
+    <div class="relative flex items-top justify-center min-h-screen bg-gray-100 dark:bg-gray-900 sm:items-center py-4 sm:pt-0">
+            @if (Route::has('login'))
+                <div class="hidden fixed top-0 right-0 px-6 py-4 sm:block">
+                    @auth
+                        <a href="{{ url('/home') }}" class="text-sm text-gray-700 dark:text-gray-500 underline">Home</a>
+                    @else
+                        <a href="{{ route('login') }}" class="text-sm text-gray-700 dark:text-gray-500 underline">Log in</a>
+
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}" class="ml-4 text-sm text-gray-700 dark:text-gray-500 underline">Register</a>
+                        @endif
+                    @endauth
+                </div>
+            @endif
+
+      </div>
         <a id="banner" href="#"></a>
         <!-- Main body -->
         <header>
-    <a id="nav-top"></a>
+        <a id="nav-top"></a>
 
     <div id="nav-belt">
       <div class="nav-left">
@@ -47,13 +60,7 @@
                 <option value="laptop-acc">Laptops &amp; Desktop Accessories</option>
               </select>
             </div>
-            <div class="nav-right">
-              <i class="fa fa-search" aria-hidden="true"></i>
-              <input type="submit">
-            </div>
-            <div class="nav-fill">
-              <input type="text" autocomplete="off">
-            </div>
+           
           </form>
         </div>
       </div>
@@ -68,26 +75,16 @@
           </a>
         </div>
       </div>
-      <div class="nav-right">
-        <a class="nav-a" href="#">
-          <span>Hello. Sign in</span>
-          Accounts &amp; Lists
-          <i class="fa fa-caret-down" aria-hidden="true"></i>
-        </a>
-    
-        <a class="nav-a cart" href="#">
-          <span>0</span>
-          Cart
-        </a>
-      </div>
-      
+ 
     </nav>
   </header>
-  <h1> Hello, {{session('user_id')}}</h1><br>
+  <h1> Hello, {{session('username')}}</h1><br>
     @if(Session::has('message'))
     <p class="alert {{ Session::get('alert-class','alert-info') }}">{{ Session::get('message')}}
     @endif
-    </body>
+    @if(Session::has('success'))
+    <p class="alert {{ Session::get('alert-class','alert-info') }}">{{ Session::get('success')}}
+    @endif
     <h1>Items</h1>
 
     <table class="table">
@@ -95,11 +92,12 @@
             <tr>
                 <th>Name</th>
                 <th>Description</th>
+                <th>Category</th>
                 <th>Price</th>
                 <th>Image</th>
                 <th></th>
                 <th></th>
-                
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -107,6 +105,8 @@
                 <tr>
                     <td>{{ $item->name }}</td>
                     <td>{{ $item->description }}</td>
+                   
+                    <td>{{ $item->category }}</td>
                     <td>{{ $item->price }}</td>
                     <td>
                         @if ($item->image)
@@ -115,8 +115,11 @@
                             No image available
                         @endif
                     </td>
+                    
                     <td><a href={{"updateitem/".$item['id']}}>Update</a></td>   
                     <td><a href={{"deleteitem/".$item['id']}}>Delete</a></td>
+                    <td></td>
+                    <td><a href={{ "addCart/".$item['id']}}>Add to cart</a></p>
                 </tr>
             @endforeach
         </tbody>

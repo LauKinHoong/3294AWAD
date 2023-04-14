@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
+class CreateHistoriesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,17 +13,19 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('history', function (Blueprint $table) {
+        Schema::create('histories', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('item_id');
             $table->string('item_name');
-            $table->float('item_price');
-            $table->string('item_image');
-            $table->bigInteger('user_id');
             $table->integer('quantity');
-            $table->date('date');
-            $table->string('phone');
-            $table->string('address');
+            //$table->date('date');
+            $table->float('item_price');
+            //$table->float('total');
+            //$table->string('item_image');
+            $table->bigInteger('user_id');
+            //$table->date('date');
+            //$table->string('phone');
+            //$table->string('address');
             $table->timestamps();
         });
     }
@@ -35,6 +37,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('_history');
+        Schema::dropIfExists('histories');
     }
 };

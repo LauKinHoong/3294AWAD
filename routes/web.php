@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\CartController;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Auth;
 /*
@@ -25,8 +26,10 @@ Route::get('/', function () {
 /*
 // handle request to view user profile
 Route::get('/user/account/{id}', [UserController::class, 'display'])->name('view_profile');;
+
 // handle request to edit user profile
 Route::get('user/account/edit/{id}', [UserController::class, 'edit'])->name('edit_profile');
+
 // handle request to submit updated user profile information
 Route::put('user/account/update/{id}', [UserController::class, 'update'])->name('update_profile');
 */
@@ -106,3 +109,9 @@ Route::view('contactus','contactus');
 //Route::post('cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
 //Route::post('cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
 //Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
+Route::get('cart', [ItemController::class, 'cart']);
+Route::get('addCart/{id}', [ItemController::class, 'addCart']);
+Route::view('cart','cart');
+Route::post('cart/removecart/{id}', [ItemController::class, 'removecart'])->name('cart.removecart');
+Route::get('/checkout', [CartController::class,'checkout'])->name('checkout');
+Route::post('/checkout', [CartController::class,'checkout'])->name('checkout');

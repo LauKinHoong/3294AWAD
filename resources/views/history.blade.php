@@ -22,6 +22,17 @@
 <body>
 
     <h2>Purchase History</h2>
+    <table style="width:100%"> 
+    <thead>
+              <tr>
+                <th class="col-md-2 thead_view">Item ID #</th>
+                <th class="col-md-2 thead_view">Name</th>
+                <th class="col-md-2 thead_view">Quantity</th>
+                <th class="col-md-2 thead_view">Price (RM)</th>
+                <th class="col-md-2 thead_view">Total (RM)</th>
+              </tr>
+    </thead>
+    </table>
     <!--Call History Controler get function-->
     @php
         $histories= App\Http\Controllers\HistoryController::get($user_id);
@@ -30,21 +41,19 @@
     @foreach($histories as $history) <!--Loop for history list -->
     
     <table style="width:100%"> <!--Table for each history listed-->
-
+       
 		<tr style="vertical-align: top; ">
-			<td rowspan="2" style="width:10%;"><img 
-            src="{{$history['item_image']}}"
-            onerror="this.onerror=null; this.src='http://t3.gstatic.com/licensed-image?q=tbn:ANd9GcSha4w-Og_Rf-kuhnOTcO1gzq_C08a2HbYgeOygjXYowDAy7LIB3A49SBLAKZF3VfTq'"
-             width="180" height="180"></td> <!--Display item image, if no image available, will show a default image, I just simple take an img from web, the default image may decide later on-->
-
-			<td style="width:50%; padding-top:15px;font-weight:bold;"><p>{{$history['item_name']}}</p></td>
-			<td style="width:10%; padding-top:15px;"><p class="right">x{{$history['quantity']}}</p></td>
-			<td style="width:10%; padding-top:15px;"><p class="right">RM{{number_format($history['item_price'],2)}}</p></td>
-		</tr>
+        <td style="width: 22%; padding-left:15px; padding-top:15px;font-weight:bold;"><p>{{$history['item_id']}}</p></td>
+             
+			<td style=" padding-top:15px; padding-right:10px; font-weight:bold;"><p>{{$history['item_name']}}</p></td>
+			<td style=" padding-top:15px; padding-right:30px;  "><p>x{{$history['quantity']}}</p></td>
+			<td style=" padding-top:15px;  "><p>RM{{number_format($history['item_price'],2)}}</p></td>
+            <td><p style="width:10%; padding-top:15px;">RM{{number_format($history['item_price']*$history['quantity'],2)}}</p></td>
+        </tr>
 		<tr style="vertical-align: bottom; padding:100px;">
-			<td><p style="padding-bottom:10px;">{{$history['date']}}</p></td>
-			<td><p class="right" style="padding-bottom:10px;">Total:</p></td>
-			<td><p class="right" style="padding-bottom:10px;">RM{{number_format($history['item_price']*$history['quantity'],2)}}</p></td>
+			
+			
+			
 		</tr>
 </table>
     <br>

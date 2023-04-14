@@ -8,11 +8,22 @@ use Illuminate\Database\Eloquent\Model;
 class History extends Model
 {
     use HasFactory;
-    public $table="history";    //Declare table name
+    public $timestamps = false;
+    protected $fillable = [
+        'user_id',
+        'item_id',
+        'item_name',
+        'quantity',
+        'price'
+    ];
 
-    //Function to get item from history
-    public function getItem(){
-        
-        return $this->hasOne('App\Models\Item');    //One to one relationship
+    public function item()
+    {
+        return $this->belongsTo(Item::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }
