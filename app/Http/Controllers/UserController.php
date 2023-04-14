@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 use App\Models\Item; // use for laptop_acc item
 
 class UserController extends Controller
@@ -46,48 +47,60 @@ class UserController extends Controller
         return redirect()->route('view_profile', ['id' => $user->id])->with('success', 'Profile updated successfully.');
     }
 
-    // temp(items management)
+    public function viewUsers() {
+        $data = User::all();
+        return view('viewUsers', ['users' => $data]);
+    }
 
-    public function create(request $idata)
-    {
-        $validated = $idata->validate([
-            'name' => 'required|max:255',
-            'category' => 'required',
-            'description' => 'required',
-            'price' => 'required|numeric',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
-
+    public function addUser(Request $req) {
+        $req->validate([
+            'name' => 'required',
+            'role' => 'required',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:8|confirmed'
         ]);
-
-       // Create a new item record in the database
-        $item = new Item();
-        $item->name = $validated['name'];
-        $item->category = $validated['category'];
-        $item->description = $validated['description'];
-        $item->price = $validated['price'];
-        
-        // Handle the image upload if provided
-       /* if ($data->hasFile('image')) {
-            $imagePath = $data->file('image')->store('public/images');
-            $item->image = $imagePath;
-        }*/
-        if ($idata->hasFile('image')) {
-            $image = $idata->file('image');
-            $filename = time() . '.' . $image->getClientOriginalExtension();
-            $image->storeAs('public/images', $filename);
-            $item->image = 'images/' . $filename;
-        }
-
-        $item->save();
-        Session()->flash('message','New Item had successfully added !');
-        
-        return redirect('computer');
+        $user = new User;
+        $user->name = $req->name;
+        $user->email = $req->email;
+        $user->password = Hash::make($req->password);
+        $user->role = $req->role;
+        $user->save();
+        return redirect("viewUsers");
     }
 
-    // use to display all product in home page
-    public function homedata()
-    {
-        $item = Item::all();
-        return view('computer', ['items'=>$item]);
+    public function deleteUser($id) {
+        $data = User::findOrFail($id);
+        $data->delete();
+        return redirect("viewUsers");
     }
+
+    public function showUpdate($id) {
+        $data = User::findOrFail($id);
+        return view("updateUser", ['data' => $data]);
+    }
+
+    public function updateUser(Request $req) {
+        $data = User::findOrFail($req->id);
+        $req->validate([
+            'name' => 'required',
+            'role' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|min:8|confirmed'
+        ]);
+        // if($req->password != "") {
+        //     $req->validate([
+        //         'password' => 'required|min:8|confirmed'
+        //     ]);
+        //     $data->password = Hash::make($req->password);
+        // }
+        dd($data);
+        $data->name = $req->name;
+        $data->email = $req->email;
+        $data->role = $req->role;
+        $data->password = Hash::make($req->password);
+        $data->save();
+        
+        return redirect("viewUsers");
+    }
+
 }
