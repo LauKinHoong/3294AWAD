@@ -9,13 +9,11 @@
       display: flex !important;
       justify-content: flex-start !important;
     }
-
     input.text_view{
       font-size:18px;
       display: flex !important; 
       justify-content: flex-start !important;
     }
-
     th.thead_view{
       border: 0.5px solid #d3d3d3;
     }

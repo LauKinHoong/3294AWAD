@@ -3,6 +3,8 @@
 @section('content')
 <!DOCTYPE html>
 <html lang="en">
+@extends('layouts.app')
+@section('content')
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +23,7 @@
     <div id="nav-belt">
       <div class="nav-left">
         <div id="nav-logo">
-          <a href="#" class="nav-logo-link"></a>
+          
           <a href="/contactus" class="nav-logo-tagline">Contact Us</a>
         </div>
       </div>
@@ -81,7 +83,7 @@
       
     </nav>
   </header>
-  <h1> Hello, {{session('user')}}</h1><br>
+  <h1> Hello, {{session('user_id')}}</h1><br>
     @if(Session::has('message'))
     <p class="alert {{ Session::get('alert-class','alert-info') }}">{{ Session::get('message')}}
     @endif
@@ -120,5 +122,8 @@
             @endforeach
         </tbody>
     </table>
+    </body>
+<footer> 
+</footer>    
 </html>
 @endsection

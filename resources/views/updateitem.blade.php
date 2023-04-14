@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
+@extends('layouts.app')
+@section('content')
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,12 +20,21 @@
                 <input type="text" name="name" value="{{$data['name']}}" required>
             </div>
             <div>
-                <label for="category">Category:</label>
-                <input type="text" name="category" value="{{$data['category']}}" required>
-            </div>
-            <div>
                 <label for="description">Description:</label>
                 <textarea name="description" required>{{$data['description']}}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select class="form-control @error('category') is-invalid @enderror" id="category" name="category" required>
+                <?php $categories = ['keyboards-mice', 'storage-devices', 'audio-video-acc','cables','laptop-acc'] ?>
+                <option value="">Select a category</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category }}" {{ old('category') == $category ? 'selected' : '' }}>{{ $category }}</option>
+                    @endforeach
+                </select>
+                @error('category')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
             <div>
                 <label for="price">Price:</label>
@@ -38,4 +49,5 @@
 
         </form>
     </body>
+    @endsection
 </html>

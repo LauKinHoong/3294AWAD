@@ -1,7 +1,7 @@
 <!-- Blade of history, inner view in user profile page
  Important: add "@ include('history',['user_id'=>session('user_id')])" in user profile page to link this view
  -->
-<html>
+ <html>
 <head>
     <!--styling-->
     <style>

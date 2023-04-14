@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
-
 class LoginController extends Controller
 {
     /*
@@ -40,13 +39,13 @@ class LoginController extends Controller
         
     }
 
-    //Put session after successful login
-    protected function authenticated(Request $request, $user)
-{
-    // Add session variable for authenticated user
-    $request->session()->put('username', $user['name']);
-    $request->session()->put('user_id', $user['id']);
-    return redirect()->intended($this->redirectTo);
-}
-
+     //Put session after successful login
+     protected function authenticated(Request $request, $user)
+     {
+         // Add session variable for authenticated user
+         $request->session()->put('username', $user['name']);
+         $request->session()->put('user', $user['email']);
+         $request->session()->put('user_id', $user['id']);
+         return redirect()->intended($this->redirectTo);
+     }
 }

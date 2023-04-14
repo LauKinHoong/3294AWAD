@@ -51,7 +51,7 @@
 <div class="header">
     <a href="{{route('home')}}" class="logo"><img src="http://t3.gstatic.com/licensed-image?q=tbn:ANd9GcSha4w-Og_Rf-kuhnOTcO1gzq_C08a2HbYgeOygjXYowDAy7LIB3A49SBLAKZF3VfTq"
     width="100px" height="100px"/></a> <!-- temporary logo src -->
-    <a href="{{route('home')}}" class="button">OCAS</a>
+    <a href="{{route('home')}}" class="button">ESC</a>
     <a href="{{url('/computer')}}" class="button">Shop</a>
     <a href="{{url('/cart')}}" class="button">Cart</a>
     
@@ -67,13 +67,10 @@
     </div>
     @else
     <div class="right">
-	<a href="{{url('/login')}}" >Login</a>
+	  <a href="{{url('/login')}}" >Login</a>
     <a href="{{url('/register')}}">Register</a>  
     </div>
     @endif
 </div>
 
 </body>
-
-
-
