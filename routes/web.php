@@ -101,3 +101,6 @@ Route::put('user/account/update/{id}', [UserController::class, 'update'])->name(
 
 // !!! Webpage directory !!!
 Route::view('contactus','contactus');
+
+Route::get('cart', [ItemController::class, 'cart']);
+Route::get('addCart/{id}', [ItemController::class, 'addCart']);
