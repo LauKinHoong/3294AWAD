@@ -21,7 +21,7 @@ class ItemsSeeder extends Seeder
             //Insert dummy data
             DB::table('items')->insert([
                 'name'=>Str::random(10),
-                'category'=>Arr::random(['keyboard', 'mouse', 'monitor']),
+                'category'=>Arr::random(['keyboards-mice', 'storage-devices', 'audio-video-acc','cables','laptop-acc']),
                 'description'=>Str::random(30),
                 'price'=>mt_rand(10,100),
                 'image'=>NULL
