@@ -36,6 +36,11 @@
                 </div>
             </div>
             @endcan
+            <div class="card">
+                <div class="card-body">
+                    <a href ="/computer"> Visit Store</a>
+                </div>
+            </div>
         </div>
     </div>
 

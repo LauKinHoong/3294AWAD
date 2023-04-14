@@ -25,20 +25,14 @@ class HomeController extends Controller
     public function index()
     {
         $user = Auth::user();
-        if($user->role == "user") {
-            return view('home');
-        }
-        return view('adminsHome');
-
-        /*
         // if($user->role == "user") {
         //     return view('home');
         // }
         $id = $user->id;
-
+        //dd($user->role);
         // $url = route('home', ['id' => $id]);
         $url = 'home/'.strval($id);
-        return redirect($url);
-        */
+        //return redirect($url);
+        return view('home');
     }
 }
