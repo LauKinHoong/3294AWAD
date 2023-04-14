@@ -115,6 +115,7 @@
                     </td>
                     <td><a href={{"updateitem/".$item['id']}}>Update</a></td>   
                     <td><a href={{"deleteitem/".$item['id']}}>Delete</a></td>
+                    <td><a href={{ "addCart/".$item['id']}}>Add to cart</a></p>
                 </tr>
             @endforeach
         </tbody>
